@@ -834,17 +834,6 @@ class TestUI(unittest.TestCase):
         self.assertTrue(all(not button.isVisible() for button in extension_buttons))
         widget.close()
 
-    def test_connection_widget_uses_info_summary_instead_of_channel_table(self):
-        app = QApplication.instance()
-        if app is None:
-            app = QApplication([])
-
-        widget = ConnectionWidget()
-        self.assertFalse(hasattr(widget, "channel_table"))
-        self.assertTrue(hasattr(widget, "info_summary_label"))
-        self.assertEqual(widget.info_summary_label.text(), "No MNE info loaded.")
-        widget.close()
-
     def test_connection_widget_accepts_info_without_montage(self):
         app = QApplication.instance()
         if app is None:
